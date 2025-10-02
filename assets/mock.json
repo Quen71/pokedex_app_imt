@@ -1,0 +1,32 @@
+{
+  "id": 1,
+  "pokedexId": 1,
+  "name": "Bulbizarre",
+  "image": "https://[...]/official-artwork/1.png",
+  "stats": {
+    "HP": 45,
+    "attack": 49,
+    "defense": 49,
+    "special_attack": 65,
+    "special_defense": 65,
+    "speed": 45
+  },
+  "apiTypes": [
+    {
+      "name": "Poison",
+      "image": "https://[...]/Poison.png"
+    },
+    {
+      "name": "Plante",
+      "image": "https://[...]/Grass.png"
+    }
+  ],
+  "apiGeneration": 1,
+  "apiEvolutions": [
+    {
+      "name": "Herbizarre",
+      "pokedexId": 2
+    }
+  ],
+  "apiPreEvolution": "none"
+}
