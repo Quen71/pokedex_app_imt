@@ -12,6 +12,7 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<Pokemon> pokemons = Pokemon.mocks();
+
     return Scaffold(
       body: SafeArea(
         bottom: false,
@@ -47,7 +48,7 @@ class HomePage extends StatelessWidget {
                   return PokemonCardWidget(
                     pokemon: pokemon,
                     onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(
+                      MaterialPageRoute<dynamic>(
                         builder: (_) => PokemonDetailsPage(pokemon: pokemon),
                       ),
                     ),

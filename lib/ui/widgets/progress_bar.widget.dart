@@ -18,7 +18,7 @@ class ProgressBarWidget extends StatelessWidget {
           final double x = boxConstraints.maxWidth;
           final double percent = (current / max) * x;
           return Stack(
-            children: [
+            children: <Widget>[
               Container(
                 width: x,
                 height: 7,
