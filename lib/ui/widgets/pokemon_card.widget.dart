@@ -50,7 +50,7 @@ class PokemonCardWidget extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 15),
-              Flexible(
+              Expanded(
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
@@ -77,9 +77,7 @@ class PokemonCardWidget extends StatelessWidget {
                               shape: BoxShape.circle,
                             ),
                           ),
-                          Image.network(
-                            pokemon.image,
-                          ),
+                          Image.network(pokemon.image),
                         ],
                       ),
                     ),
