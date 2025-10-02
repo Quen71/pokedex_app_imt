@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_speed_dial/flutter_speed_dial.dart';
 
 class HomeFabWidget extends StatelessWidget {
-  const HomeFabWidget({
-    super.key,
-  });
+  const HomeFabWidget({super.key});
 
   @override
   Widget build(BuildContext context) => SpeedDial(
@@ -16,7 +14,7 @@ class HomeFabWidget extends StatelessWidget {
         overlayColor: Colors.black,
         elevation: 8.0,
         shape: const CircleBorder(),
-        children: [
+        children: <SpeedDialChild>[
           SpeedDialChild(
             shape: const CircleBorder(),
             child: const Icon(Icons.search),

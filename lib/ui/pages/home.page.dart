@@ -11,6 +11,7 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<Pokemon> pokemons = Pokemon.mocks();
+
     return Scaffold(
       body: SafeArea(
         bottom: false,

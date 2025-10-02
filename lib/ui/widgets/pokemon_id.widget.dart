@@ -1,11 +1,7 @@
 import 'package:flutter/material.dart';
 
 class PokemonIdWidget extends StatelessWidget {
-  const PokemonIdWidget({
-    super.key,
-    required this.id,
-    this.style,
-  });
+  const PokemonIdWidget({super.key, required this.id, this.style});
 
   final int id;
   final TextStyle? style;

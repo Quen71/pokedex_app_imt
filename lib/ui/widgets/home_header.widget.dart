@@ -7,7 +7,7 @@ class HomeHeaderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
-        children: [
+        children: <Widget>[
           Expanded(
             flex: 2,
             child: Image.asset(

@@ -4,16 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:pokedex_app/ui/utils/color.extension.dart';
 
 class PokemonType {
-  const PokemonType({
-    required this.name,
-    required this.image,
-  });
+  const PokemonType({required this.name, required this.image});
 
   final String name;
   final String image;
 
   static PokemonType mock() {
-    final List<String> types = [
+    final List<String> types = <String>[
       'Eau',
       'Feu',
       'Glace',
