@@ -2,7 +2,7 @@
   "id": 1,
   "pokedexId": 1,
   "name": "Bulbizarre",
-  "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png",
+  "image": "https://[...]/official-artwork/1.png",
   "stats": {
     "HP": 45,
     "attack": 49,
@@ -14,11 +14,11 @@
   "apiTypes": [
     {
       "name": "Poison",
-      "image": "https://static.wikia.nocookie.net/pokemongo/images/0/05/Poison.png"
+      "image": "https://[...]/Poison.png"
     },
     {
       "name": "Plante",
-      "image": "https://static.wikia.nocookie.net/pokemongo/images/c/c5/Grass.png"
+      "image": "https://[...]/Grass.png"
     }
   ],
   "apiGeneration": 1,
@@ -27,5 +27,6 @@
       "name": "Herbizarre",
       "pokedexId": 2
     }
-  ]
+  ],
+  "apiPreEvolution": "none"
 }
