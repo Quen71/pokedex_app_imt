@@ -28,7 +28,7 @@ class PokemonTypeBubbleWidget extends StatelessWidget {
           ),
           overflow: TextOverflow.ellipsis,
           maxLines: 1,
-          textScaleFactor: scale,
+          textScaler: TextScaler.linear(scale),
         ),
       );
 }

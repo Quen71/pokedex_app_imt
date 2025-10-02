@@ -12,7 +12,7 @@ class PokemonEvolutionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
-        children: [
+        children: <Widget>[
           Text(
             evolution.name,
             style: const TextStyle(

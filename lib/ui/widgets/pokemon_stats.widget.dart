@@ -17,7 +17,7 @@ class PokemonStatsWidget extends StatelessWidget {
         physics: const NeverScrollableScrollPhysics(),
         padding: const EdgeInsets.symmetric(vertical: 15),
         shrinkWrap: true,
-        children: [
+        children: <Widget>[
           PokemonStatWidget(
             color: color,
             label: 'PV',

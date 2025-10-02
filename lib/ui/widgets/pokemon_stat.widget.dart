@@ -15,7 +15,7 @@ class PokemonStatWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
-        children: [
+        children: <Widget>[
           Expanded(
             child: Text(
               label,
