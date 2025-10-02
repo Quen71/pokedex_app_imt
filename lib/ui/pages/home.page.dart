@@ -60,7 +60,7 @@ class HomePage extends StatelessWidget {
                   return PokemonCardWidget(
                     pokemon: pokemon,
                     onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(
+                      MaterialPageRoute<dynamic>(
                         builder: (_) => PokemonDetailsPage(pokemon: pokemon),
                       ),
                     ),

@@ -27,9 +27,9 @@ class PokemonCardWidget extends StatelessWidget {
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+            children: <Widget>[
               Row(
-                children: [
+                children: <Widget>[
                   Text(
                     pokemon.name,
                     style: const TextStyle(
@@ -53,7 +53,7 @@ class PokemonCardWidget extends StatelessWidget {
               Flexible(
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
+                  children: <Widget>[
                     Flexible(
                       flex: 5,
                       child: ListView.separated(
@@ -69,7 +69,7 @@ class PokemonCardWidget extends StatelessWidget {
                     Flexible(
                       flex: 4,
                       child: Stack(
-                        children: [
+                        children: <Widget>[
                           Container(
                             margin: const EdgeInsets.all(2),
                             decoration: BoxDecoration(

@@ -1,7 +1,7 @@
 extension IntExt on int {
   String toRoman() {
     int value = this;
-    final List<int> numbers = [
+    final List<int> numbers = <int>[
       1000,
       900,
       500,
@@ -17,7 +17,7 @@ extension IntExt on int {
       1,
     ];
 
-    final List<String> romans = [
+    final List<String> romans = <String>[
       'M',
       'CM',
       'D',
