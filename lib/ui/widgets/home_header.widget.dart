@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 
 class HomeHeaderWidget extends StatelessWidget {
-  const HomeHeaderWidget({
-    super.key,
-  });
+  const HomeHeaderWidget({super.key});
 
   @override
   Widget build(BuildContext context) => Row(
-        children: [
+        children: <Widget>[
           Expanded(
             flex: 2,
             child: Image.asset(

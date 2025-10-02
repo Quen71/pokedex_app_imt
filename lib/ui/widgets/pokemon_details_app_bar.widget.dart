@@ -24,7 +24,7 @@ class PokemonDetailsAppBarWidget extends StatelessWidget {
             color: Colors.white,
           ),
         ),
-        actions: [
+        actions: <Widget>[
           IconButton(
             onPressed: () {
               // TODO: implement
@@ -58,7 +58,7 @@ class PokemonDetailsAppBarWidget extends StatelessWidget {
               color: Theme.of(context).scaffoldBackgroundColor,
             ),
             child: Column(
-              children: [
+              children: <Widget>[
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   child: Container(

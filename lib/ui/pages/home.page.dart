@@ -18,6 +18,7 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<Pokemon> pokemons = Pokemon.mocks();
+
     return Scaffold(
       floatingActionButton: HomeFabWidget(
         onAllTypesClicked: () => _allTypesDialog(context, pokemons: pokemons),

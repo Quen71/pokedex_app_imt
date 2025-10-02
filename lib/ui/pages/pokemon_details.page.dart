@@ -18,7 +18,7 @@ class PokemonDetailsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
         body: CustomScrollView(
-          slivers: [
+          slivers: <Widget>[
             PokemonDetailsAppBarWidget(
               pokemon: pokemon,
             ),
@@ -29,10 +29,10 @@ class PokemonDetailsPage extends StatelessWidget {
               sliver: SliverToBoxAdapter(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
+                  children: <Widget>[
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
+                      children: <Widget>[
                         Expanded(
                           child: Text(
                             pokemon.name,
