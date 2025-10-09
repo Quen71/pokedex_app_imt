@@ -26,7 +26,7 @@ class Pokemon {
   final List<PokemonRef> evolutions;
 
   static List<Pokemon> mocks() => List<Pokemon>.generate(
-        300,
+        50,
         (int index) => mock(id: index + 1),
       );
 
