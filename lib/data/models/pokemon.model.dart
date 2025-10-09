@@ -37,8 +37,7 @@ class Pokemon {
         id: id,
         pokedexId: id,
         name: 'Pokémon $id',
-        image:
-            'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites'
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites'
             '/pokemon/other/official-artwork/1.png',
         stats: PokemonStats.mock(),
         types: List<PokemonType>.generate(
