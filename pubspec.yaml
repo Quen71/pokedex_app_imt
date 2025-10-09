@@ -15,7 +15,6 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-
   flutter_lints: 5.0.0
 
 dependency_overrides:
@@ -34,7 +33,7 @@ flutter:
         - asset: assets/fonts/Pokemon-Hollow.ttf
     - family: Pokemon Solid
       fonts:
-       - asset: assets/fonts/Pokemon-Solid.ttf
+        - asset: assets/fonts/Pokemon-Solid.ttf
     - family: Roboto
       fonts:
         - asset: assets/fonts/Roboto-Black.ttf
