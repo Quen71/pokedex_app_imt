@@ -13,7 +13,7 @@ class PokemonTypeCardWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) => CustomCardWidget(
         backgroundColor: type.color,
-        children: [
+        children: <Widget>[
           Text(
             type.name,
             style: const TextStyle(

@@ -15,15 +15,14 @@ class PokemonGenerationsDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Map<int, List<Pokemon>> generations = pokemons
-        .sorted((Pokemon a, Pokemon b) => a.generation.compareTo(b.generation))
-        .groupListsBy(
-          (Pokemon pokemon) => pokemon.generation,
-        );
+    final Map<int, List<Pokemon>> generations =
+        pokemons.sorted((Pokemon a, Pokemon b) => a.generation.compareTo(b.generation)).groupListsBy(
+              (Pokemon pokemon) => pokemon.generation,
+            );
 
     return Column(
       mainAxisSize: MainAxisSize.min,
-      children: [
+      children: <Widget>[
         Container(
           margin: const EdgeInsets.only(top: 15),
           decoration: BoxDecoration(
@@ -45,8 +44,7 @@ class PokemonGenerationsDrawer extends StatelessWidget {
             ),
             itemCount: generations.length,
             itemBuilder: (BuildContext context, int index) {
-              final MapEntry<int, List<Pokemon>> generation =
-                  generations.entries.elementAt(index);
+              final MapEntry<int, List<Pokemon>> generation = generations.entries.elementAt(index);
               return InkWell(
                 onTap: () => Navigator.of(context).pop(generation.key),
                 child: PokemonGenerationCardWidget(

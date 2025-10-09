@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 
 class PokemonSearchDrawer extends StatelessWidget {
-  const PokemonSearchDrawer({
-    super.key,
-  });
+  const PokemonSearchDrawer({super.key});
 
   OutlineInputBorder _inputBorder([Color? color]) => OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
         borderSide: BorderSide(
-          color: color ?? Colors.grey.withOpacity(0.4),
+          color: color ?? Colors.grey.withValues(alpha: 0.4),
         ),
       );
 
@@ -17,18 +15,17 @@ class PokemonSearchDrawer extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(30),
           child: Row(
-            children: [
+            children: <Widget>[
               Expanded(
                 child: TextFormField(
                   decoration: InputDecoration(
                     isDense: true,
                     hintText: 'Tapez pour rechercher',
-                    fillColor: Colors.grey.withOpacity(0.2),
+                    fillColor: Colors.grey.withValues(alpha: 0.2),
                     filled: true,
                     border: _inputBorder(),
                     enabledBorder: _inputBorder(),
-                    focusedBorder:
-                        _inputBorder(Colors.lightBlue.withOpacity(0.7)),
+                    focusedBorder: _inputBorder(Colors.lightBlue.withValues(alpha: 0.7)),
                   ),
                 ),
               ),

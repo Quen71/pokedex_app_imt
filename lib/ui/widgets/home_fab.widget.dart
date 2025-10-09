@@ -25,7 +25,7 @@ class HomeFabWidget extends StatelessWidget {
         overlayColor: Colors.black,
         elevation: 8.0,
         shape: const CircleBorder(),
-        children: [
+        children: <SpeedDialChild>[
           SpeedDialChild(
             shape: const CircleBorder(),
             child: const Icon(Icons.search),

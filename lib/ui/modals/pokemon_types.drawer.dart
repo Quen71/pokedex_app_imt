@@ -15,7 +15,7 @@ class PokemonTypesDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
         mainAxisSize: MainAxisSize.min,
-        children: [
+        children: <Widget>[
           Container(
             margin: const EdgeInsets.only(top: 15),
             decoration: BoxDecoration(

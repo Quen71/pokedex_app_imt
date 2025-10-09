@@ -16,7 +16,7 @@ class PokemonGenerationCardWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) => CustomCardWidget(
         backgroundColor: Colors.white30,
-        children: [
+        children: <Widget>[
           Text(
             'Génération ${generation.toRoman()}',
             style: const TextStyle(

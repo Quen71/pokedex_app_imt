@@ -83,7 +83,7 @@ class HomePage extends StatelessWidget {
     BuildContext context, {
     required List<Pokemon> pokemons,
   }) async {
-    final Map<String, PokemonType> typesByName = {};
+    final Map<String, PokemonType> typesByName = <String, PokemonType>{};
 
     pokemons.expand((Pokemon pokemon) => pokemon.types).forEach(
           (PokemonType type) => typesByName.putIfAbsent(type.name, () => type),
