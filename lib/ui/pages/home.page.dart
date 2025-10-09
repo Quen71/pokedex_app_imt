@@ -20,8 +20,7 @@ class HomePage extends StatelessWidget {
     return Scaffold(
       floatingActionButton: HomeFabWidget(
         onAllTypesClicked: () => _allTypesDialog(context, pokemons: pokemons),
-        onAllGenerationsClicked: () =>
-            _allGenerationsDialog(context, pokemons: pokemons),
+        onAllGenerationsClicked: () => _allGenerationsDialog(context, pokemons: pokemons),
         onSearchClicked: () => _searchDialog(context),
       ),
       body: SafeArea(
@@ -137,8 +136,7 @@ class HomePage extends StatelessWidget {
       builder: (_) => DraggableScrollableSheet(
         initialChildSize: 1,
         expand: false,
-        builder: (_, ScrollController scrollController) =>
-            PokemonGenerationsDrawer(
+        builder: (_, ScrollController scrollController) => PokemonGenerationsDrawer(
           pokemons: pokemons,
           scrollController: scrollController,
         ),
