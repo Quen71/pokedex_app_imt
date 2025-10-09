@@ -44,7 +44,7 @@ class PokemonCardWidget extends StatelessWidget {
                   PokemonIdWidget(
                     id: pokemon.pokedexId,
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.7),
+                      color: Colors.white.withValues(alpha: 0.7),
                     ),
                   ),
                 ],
@@ -54,6 +54,12 @@ class PokemonCardWidget extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
+                    // Le widget [Flexible] permet de répartir
+                    // l'espace utilisé par son enfant.
+                    //
+                    // Total des flex suivant : 5 + 4 = 9
+                    // ListView prendra 5/9 (~55%) de l'espace disponible.
+                    // Stack/Image prendra 4/9 (~45%) de l'espace disponible.
                     Flexible(
                       flex: 5,
                       child: ListView.separated(
@@ -73,7 +79,7 @@ class PokemonCardWidget extends StatelessWidget {
                           Container(
                             margin: const EdgeInsets.all(2),
                             decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.3),
+                              color: Colors.white.withValues(alpha: 0.3),
                               shape: BoxShape.circle,
                             ),
                           ),
