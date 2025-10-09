@@ -17,97 +17,87 @@ class PokemonDetailsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        body: CustomScrollView(
-          slivers: <Widget>[
-            PokemonDetailsAppBarWidget(
-              pokemon: pokemon,
-            ),
-            SliverPadding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 20,
+        appBar: PokemonDetailsAppBarWidget(pokemon: pokemon),
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: <Widget>[
+                  Expanded(
+                    child: Text(
+                      pokemon.name,
+                      style: const TextStyle(
+                        fontSize: 40,
+                        fontWeight: FontWeight.w900,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  PokemonIdWidget(
+                    id: pokemon.pokedexId,
+                    style: const TextStyle(
+                      fontSize: 25,
+                      fontWeight: FontWeight.w900,
+                      color: Colors.grey,
+                    ),
+                  ),
+                ],
               ),
-              sliver: SliverToBoxAdapter(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: <Widget>[
-                        Expanded(
-                          child: Text(
-                            pokemon.name,
-                            style: const TextStyle(
-                              fontSize: 40,
-                              fontWeight: FontWeight.w900,
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                            maxLines: 1,
-                          ),
+              const SizedBox(height: 15),
+              Row(
+                children: pokemon.types
+                    .map(
+                      (PokemonType type) => Padding(
+                        padding: const EdgeInsets.only(right: 10),
+                        child: PokemonTypeBubbleWidget(
+                          type: type,
+                          scale: 1.3,
                         ),
-                        const SizedBox(width: 10),
-                        PokemonIdWidget(
-                          id: pokemon.pokedexId,
-                          style: const TextStyle(
-                            fontSize: 25,
-                            fontWeight: FontWeight.w900,
-                            color: Colors.grey,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 15),
-                    Row(
-                      children: pokemon.types
-                          .map(
-                            (PokemonType type) => Padding(
-                              padding: const EdgeInsets.only(right: 10),
-                              child: PokemonTypeBubbleWidget(
-                                type: type,
-                                scale: 1.3,
-                              ),
-                            ),
-                          )
-                          .toList(),
-                    ),
-                    const SizedBox(height: 40),
-                    const Text(
-                      'Statistiques',
-                      style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
                       ),
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 1,
-                    ),
-                    PokemonStatsWidget(
-                      color: pokemon.types.first.color,
-                      stats: pokemon.stats,
-                    ),
-                    const SizedBox(height: 40),
-                    const Text(
-                      'Évolution',
-                      style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                      ),
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 1,
-                    ),
-                    ListView.separated(
-                      physics: const NeverScrollableScrollPhysics(),
-                      padding: const EdgeInsets.symmetric(vertical: 15),
-                      shrinkWrap: true,
-                      itemBuilder: (_, int index) => PokemonEvolutionWidget(
-                        evolution: pokemon.evolutions.elementAt(index),
-                      ),
-                      separatorBuilder: (_, __) => const SizedBox(height: 10),
-                      itemCount: pokemon.evolutions.length,
-                    ),
-                  ],
+                    )
+                    .toList(),
+              ),
+              const SizedBox(height: 40),
+              const Text(
+                'Statistiques',
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
                 ),
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
               ),
-            ),
-          ],
+              PokemonStatsWidget(
+                color: pokemon.types.first.color,
+                stats: pokemon.stats,
+              ),
+              const SizedBox(height: 40),
+              const Text(
+                'Évolution',
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                ),
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
+              ),
+              ListView.separated(
+                physics: const NeverScrollableScrollPhysics(),
+                padding: const EdgeInsets.symmetric(vertical: 15),
+                shrinkWrap: true,
+                itemBuilder: (_, int index) => PokemonEvolutionWidget(
+                  evolution: pokemon.evolutions.elementAt(index),
+                ),
+                separatorBuilder: (_, __) => const SizedBox(height: 10),
+                itemCount: pokemon.evolutions.length,
+              ),
+            ],
+          ),
         ),
       );
 }
