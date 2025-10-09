@@ -15,8 +15,8 @@ class PokemonCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => InkWell(
-    onTap: onTap,
-    child: Container(
+        onTap: onTap,
+        child: Container(
           decoration: BoxDecoration(
             color: pokemon.types.first.color,
             borderRadius: BorderRadius.circular(20),
@@ -93,5 +93,5 @@ class PokemonCardWidget extends StatelessWidget {
             ],
           ),
         ),
-  );
+      );
 }
