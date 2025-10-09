@@ -12,7 +12,7 @@ class PokemonType {
   final String image;
 
   static PokemonType mock() {
-    final List<String> types = [
+    final List<String> types = <String>[
       'Eau',
       'Feu',
       'Glace',
