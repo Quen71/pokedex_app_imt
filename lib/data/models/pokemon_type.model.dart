@@ -1,27 +1,27 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:json_annotation/json_annotation.dart';
 import 'package:pokedex_app/ui/utils/color.extension.dart';
 
+part 'pokemon_type.model.g.dart';
+
+@JsonSerializable(createToJson: false)
 class PokemonType {
   const PokemonType({required this.name, required this.image});
+
+  factory PokemonType.fromJson(Map<String, dynamic> json) => _$PokemonTypeFromJson(json);
 
   final String name;
   final String image;
 
   static PokemonType mock() {
-    final List<String> types = <String>[
-      'Eau',
-      'Feu',
-      'Glace',
-      'Plante',
-      'Roche',
-      'Spectre',
-    ];
+    final List<String> types = <String>['Eau', 'Feu', 'Glace', 'Plante', 'Roche', 'Spectre'];
     final String name = types.elementAt(Random().nextInt(types.length));
     return PokemonType(
       name: name,
-      image: 'https://static.wikia.nocookie.net/pokemongo'
+      image:
+          'https://static.wikia.nocookie.net/pokemongo'
           '/images/0/05/Poison.png',
     );
   }
@@ -70,4 +70,14 @@ class PokemonType {
   }
 
   Color get lightenColor => color.lighten();
+
+  @override
+  bool operator ==(Object other) {
+    if (other is! PokemonType) return false;
+
+    return other.name == name;
+  }
+
+  @override
+  int get hashCode => super.hashCode + super.hashCode;
 }

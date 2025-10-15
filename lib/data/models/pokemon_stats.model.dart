@@ -1,6 +1,13 @@
 import 'dart:math';
 
+import 'package:json_annotation/json_annotation.dart';
+
+part 'pokemon_stats.model.g.dart';
+
+@JsonSerializable(createToJson: false)
 class PokemonStats {
+  factory PokemonStats.fromJson(Map<String, dynamic> json) => _$PokemonStatsFromJson(json);
+
   const PokemonStats({
     required this.hp,
     required this.attack,
@@ -10,11 +17,18 @@ class PokemonStats {
     required this.speed,
   });
 
+  @JsonKey(name: 'HP')
   final int hp;
+
   final int attack;
+
   final int defense;
+
+  @JsonKey(name: 'special_attack')
   final int specialAttack;
+  @JsonKey(name: 'special_defense')
   final int specialDefense;
+
   final int speed;
 
   static PokemonStats mock() => PokemonStats(
