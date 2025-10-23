@@ -1,15 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:pokedex_app/data/api/pokemon.service.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pokedex_app/data/models/pokemon.model.dart';
 import 'package:pokedex_app/data/models/pokemon_type.model.dart';
+import 'package:pokedex_app/ui/cubits/cubit.state.dart';
+import 'package:pokedex_app/ui/cubits/pokemons.cubit.dart';
+import 'package:pokedex_app/ui/cubits/pokemons.state.dart';
 import 'package:pokedex_app/ui/modals/pokemon_generations.drawer.dart';
 import 'package:pokedex_app/ui/modals/pokemon_search.drawer.dart';
 import 'package:pokedex_app/ui/modals/pokemon_types.drawer.dart';
 import 'package:pokedex_app/ui/pages/pokemon_details.page.dart';
+import 'package:pokedex_app/ui/utils/color.extension.dart';
 import 'package:pokedex_app/ui/utils/int.extension.dart';
 import 'package:pokedex_app/ui/widgets/home_fab.widget.dart';
 import 'package:pokedex_app/ui/widgets/home_header.widget.dart';
 import 'package:pokedex_app/ui/widgets/pokemon_card.widget.dart';
+import 'package:shimmer/shimmer.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -19,37 +24,43 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  List<Pokemon> _pokemons = <Pokemon>[];
+  final PokemonsCubit _pokemonsCubit = PokemonsCubit();
+
   @override
-  Widget build(BuildContext context) => Scaffold(
-    floatingActionButton: HomeFabWidget(
-      onAllTypesClicked: () => _allTypesDialog(context, pokemons: _pokemons),
-      onAllGenerationsClicked: () => _allGenerationsDialog(context, pokemons: _pokemons),
-      onSearchClicked: () => _searchDialog(context),
-    ),
-    body: SafeArea(
-      bottom: false,
-      child: Column(
-        children: <Widget>[
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 20),
-            child: Padding(padding: EdgeInsets.symmetric(horizontal: 20), child: HomeHeaderWidget()),
-          ),
-          Expanded(
-            child: FutureBuilder<List<Pokemon>>(
-              future: PokemonService.getAll(),
-              builder: (_, AsyncSnapshot<List<Pokemon>> asyncSnapshot) {
-                if (asyncSnapshot.hasError) {
-                  return const Center(child: Text('Une erreur est survenue !'));
-                }
+  void initState() {
+    WidgetsBinding.instance.addPostFrameCallback((_) => _loadData());
+    super.initState();
+  }
 
-                if (asyncSnapshot.connectionState == ConnectionState.waiting) {
-                  return const Center(child: CircularProgressIndicator());
-                }
+  void _loadData() => _pokemonsCubit.getAll();
 
-                _pokemons = asyncSnapshot.data ?? <Pokemon>[];
+  @override
+  Widget build(BuildContext context) => BlocBuilder<PokemonsCubit, PokemonsState>(
+    bloc: _pokemonsCubit,
+    builder: (BuildContext context, PokemonsState state) {
+      List<Pokemon> pokemons = Pokemon.mocks();
 
-                return GridView.builder(
+      if (state is SuccessState<PokemonsStateData>) {
+        pokemons = state.data.pokemons;
+      }
+      return Scaffold(
+        floatingActionButton: state is LoadingState || state is FailureState
+            ? null
+            : HomeFabWidget(
+                onAllTypesClicked: () => _allTypesDialog(context, pokemons: pokemons),
+                onAllGenerationsClicked: () => _allGenerationsDialog(context, pokemons: pokemons),
+                onSearchClicked: () => _searchDialog(context),
+              ),
+        body: SafeArea(
+          bottom: false,
+          child: Column(
+            children: <Widget>[
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 20),
+                child: Padding(padding: EdgeInsets.symmetric(horizontal: 20), child: HomeHeaderWidget()),
+              ),
+              Expanded(
+                child: GridView.builder(
                   padding:
                       const EdgeInsets.symmetric(vertical: 10, horizontal: 20) +
                       EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
@@ -64,26 +75,37 @@ class _HomePageState extends State<HomePage> {
                     // plus haut que large.
                     //  - Un ratio de 2, le widget [PokemonCardWidget] sera deux fois
                     // plus large que haut.
-                    childAspectRatio: 1.5,
+                    childAspectRatio: 1.4,
                   ),
-                  itemCount: _pokemons.length,
+                  itemCount: pokemons.length,
                   itemBuilder: (BuildContext context, int index) {
-                    final Pokemon pokemon = _pokemons.elementAt(index);
-
-                    return PokemonCardWidget(
-                      pokemon: pokemon,
-                      onTap: () => Navigator.of(
-                        context,
-                      ).push(MaterialPageRoute<dynamic>(builder: (_) => PokemonDetailsPage(pokemon: pokemon))),
-                    );
+                    final Pokemon pokemon = pokemons.elementAt(index);
+                    return state is LoadingState
+                        ? Shimmer.fromColors(
+                            enabled: state is LoadingState,
+                            baseColor: Colors.grey.lighten(0.2),
+                            highlightColor: Colors.grey.lighten(0.5),
+                            child: PokemonCardWidget(pokemon: pokemon),
+                          )
+                        : PokemonCardWidget(
+                            pokemon: pokemon,
+                            onTap: () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => BlocProvider<PokemonsCubit>.value(
+                                  value: _pokemonsCubit,
+                                  child: PokemonDetailsPage(pokemon: pokemon),
+                                ),
+                              ),
+                            ),
+                          );
                   },
-                );
-              },
-            ),
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
-    ),
+        ),
+      );
+    },
   );
 
   void _allTypesDialog(BuildContext context, {required List<Pokemon> pokemons}) async {
