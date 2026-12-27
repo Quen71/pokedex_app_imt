@@ -1,12 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
-  /** You can do some initialisations, such as:
-   * - Load configuration for env (DEV, PROD...)
-   * - Setup local database
-   * - Restrict device orientation
-   * - etc ...
-   **/
+  // You can do some initialisations, such as:
+  // - Load configuration for env (DEV, PROD...)
+  // - Setup local database
+  // - Restrict device orientation
+  // - etc ...
 
   // Application starts running here
   runApp(const MyApp());
@@ -24,7 +23,6 @@ class MyApp extends StatelessWidget {
           colorScheme: ColorScheme.fromSeed(
             seedColor: Colors.deepPurple,
           ),
-          useMaterial3: true,
         ),
         home: const MyHomePage(
           title: 'My Pokedex',
