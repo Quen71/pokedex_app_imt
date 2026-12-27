@@ -6,7 +6,6 @@ import 'package:pokedex_app/data/models/pokemon_type.model.dart';
 
 class Pokemon {
   const Pokemon({
-    required this.id,
     required this.pokedexId,
     required this.name,
     required this.image,
@@ -16,7 +15,6 @@ class Pokemon {
     required this.evolutions,
   });
 
-  final int id;
   final int pokedexId;
   final String name;
   final String image;
@@ -27,16 +25,15 @@ class Pokemon {
 
   static List<Pokemon> mocks() => List<Pokemon>.generate(
         300,
-        (int index) => mock(id: index + 1),
+        (int index) => mock(pokedexId: index + 1),
       );
 
   static Pokemon mock({
-    int id = 1,
+    int pokedexId = 1,
   }) =>
       Pokemon(
-        id: id,
-        pokedexId: id,
-        name: 'Pokémon $id',
+        pokedexId: pokedexId,
+        name: 'Pokémon $pokedexId',
         image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites'
             '/pokemon/other/official-artwork/1.png',
         stats: PokemonStats.mock(),
@@ -46,7 +43,7 @@ class Pokemon {
         ),
         generation: Random().nextInt(8) + 1,
         evolutions: <PokemonRef>[
-          PokemonRef.mock(id + 1),
+          PokemonRef.mock(pokedexId + 1),
         ],
       );
 }
