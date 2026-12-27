@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/data/models/pokemon.model.dart';
 import 'package:pokedex_app/data/models/pokemon_type.model.dart';
 import 'package:pokedex_app/ui/cubits/cubit.state.dart';
@@ -38,11 +38,14 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) => BlocBuilder<PokemonsCubit, PokemonsState>(
     bloc: _pokemonsCubit,
     builder: (BuildContext context, PokemonsState state) {
-      List<Pokemon> pokemons = Pokemon.mocks();
+      final List<Pokemon> pokemons = switch (state) {
+        SuccessState<PokemonsStateData>(:final PokemonsStateData data) =>
+          data.pokemons,
+        InitialState<PokemonsStateData>() ||
+        LoadingState<PokemonsStateData>() ||
+        FailureState<PokemonsStateData>() => Pokemon.mocks(),
+      };
 
-      if (state is SuccessState<PokemonsStateData>) {
-        pokemons = state.data.pokemons;
-      }
       return Scaffold(
         floatingActionButton: state is LoadingState || state is FailureState
             ? null
@@ -117,7 +120,7 @@ class _HomePageState extends State<HomePage> {
 
     final PokemonType? type = await showModalBottomSheet<PokemonType>(
       isScrollControlled: true,
-      constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.65),
+      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.65),
       context: context,
       builder: (_) => DraggableScrollableSheet(
         initialChildSize: 1,
@@ -146,7 +149,7 @@ class _HomePageState extends State<HomePage> {
   void _allGenerationsDialog(BuildContext context, {required List<Pokemon> pokemons}) async {
     final int? generation = await showModalBottomSheet<int>(
       isScrollControlled: true,
-      constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.65),
+      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.65),
       context: context,
       builder: (_) => DraggableScrollableSheet(
         initialChildSize: 1,

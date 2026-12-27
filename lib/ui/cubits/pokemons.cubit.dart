@@ -7,7 +7,7 @@ import 'package:pokedex_app/ui/cubits/pokemons.state.dart';
 class PokemonsCubit extends Cubit<PokemonsState> {
   PokemonsCubit() : super(const InitialState<PokemonsStateData>());
 
-  void getAll() async {
+  Future<void> getAll() async {
     try {
       emit(const LoadingState<PokemonsStateData>());
       final List<Pokemon> pokemons = await PokemonService.getAll();
@@ -24,12 +24,11 @@ class PokemonsCubit extends Cubit<PokemonsState> {
   }
 
   void like(Pokemon pokemon) {
-    if (state is! SuccessState) return;
-    final SuccessState<PokemonsStateData> pokemonsData =
-        state as SuccessState<PokemonsStateData>;
+    final PokemonsState currentState = state;
+    if (currentState is! SuccessState<PokemonsStateData>) return;
 
     final List<Pokemon> likedPokemons = <Pokemon>[
-      ...pokemonsData.data.likedPokemons,
+      ...currentState.data.likedPokemons,
     ];
 
     final int pokemonIndex = likedPokemons.indexWhere(
@@ -45,7 +44,7 @@ class PokemonsCubit extends Cubit<PokemonsState> {
     emit(
       SuccessState<PokemonsStateData>(
         data: PokemonsStateData(
-          pokemons: pokemonsData.data.pokemons,
+          pokemons: currentState.data.pokemons,
           likedPokemons: likedPokemons,
         ),
       ),

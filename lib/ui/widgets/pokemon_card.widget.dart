@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/data/models/pokemon.model.dart';
 import 'package:pokedex_app/ui/widgets/pokemon_id.widget.dart';
 import 'package:pokedex_app/ui/widgets/pokemon_type_bubble.widget.dart';
@@ -50,7 +50,7 @@ class PokemonCardWidget extends StatelessWidget {
                   child: ListView.separated(
                     physics: const NeverScrollableScrollPhysics(),
                     itemBuilder: (_, int index) => PokemonTypeBubbleWidget(type: pokemon.types.elementAt(index)),
-                    separatorBuilder: (_, __) => const SizedBox(height: 5),
+                    separatorBuilder: (_, _) => const SizedBox(height: 5),
                     itemCount: pokemon.types.length,
                   ),
                 ),
