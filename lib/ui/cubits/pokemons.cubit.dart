@@ -32,7 +32,8 @@ class PokemonsCubit extends Cubit<PokemonsState> {
     ];
 
     final int pokemonIndex = likedPokemons.indexWhere(
-      (Pokemon currentPokemon) => currentPokemon.id == pokemon.id,
+      (Pokemon currentPokemon) =>
+          currentPokemon.pokedexId == pokemon.pokedexId,
     );
 
     if (pokemonIndex == -1) {

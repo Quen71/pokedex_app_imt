@@ -7,10 +7,10 @@ part of 'pokemon_stats.model.dart';
 // **************************************************************************
 
 PokemonStats _$PokemonStatsFromJson(Map<String, dynamic> json) => PokemonStats(
-      hp: (json['HP'] as num).toInt(),
-      attack: (json['attack'] as num).toInt(),
-      defense: (json['defense'] as num).toInt(),
-      specialAttack: (json['special_attack'] as num).toInt(),
-      specialDefense: (json['special_defense'] as num).toInt(),
-      speed: (json['speed'] as num).toInt(),
+      hp: (json['hp'] as num).toInt(),
+      attack: (json['atk'] as num).toInt(),
+      defense: (json['def'] as num).toInt(),
+      specialAttack: (json['spe_atk'] as num).toInt(),
+      specialDefense: (json['spe_def'] as num).toInt(),
+      speed: (json['vit'] as num).toInt(),
     );

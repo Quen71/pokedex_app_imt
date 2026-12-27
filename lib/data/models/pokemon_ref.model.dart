@@ -12,6 +12,8 @@ class PokemonRef {
   factory PokemonRef.fromJson(Map<String, dynamic> json) => _$PokemonRefFromJson(json);
 
   final String name;
+
+  @JsonKey(name: 'pokedex_id')
   final int pokedexId;
 
   static PokemonRef mock([int index = 1]) => PokemonRef(

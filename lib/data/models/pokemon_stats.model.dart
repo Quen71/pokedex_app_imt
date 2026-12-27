@@ -17,18 +17,21 @@ class PokemonStats {
     required this.speed,
   });
 
-  @JsonKey(name: 'HP')
   final int hp;
 
+  @JsonKey(name: 'atk')
   final int attack;
 
+  @JsonKey(name: 'def')
   final int defense;
 
-  @JsonKey(name: 'special_attack')
+  @JsonKey(name: 'spe_atk')
   final int specialAttack;
-  @JsonKey(name: 'special_defense')
+
+  @JsonKey(name: 'spe_def')
   final int specialDefense;
 
+  @JsonKey(name: 'vit')
   final int speed;
 
   static PokemonStats mock() => PokemonStats(

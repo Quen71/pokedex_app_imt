@@ -10,7 +10,6 @@ part 'pokemon.model.g.dart';
 @JsonSerializable(createToJson: false)
 class Pokemon {
   const Pokemon({
-    required this.id,
     required this.pokedexId,
     required this.name,
     required this.image,
@@ -22,34 +21,48 @@ class Pokemon {
 
   factory Pokemon.fromJson(Map<String, dynamic> json) => _$PokemonFromJson(json);
 
-  final int id;
+  @JsonKey(name: 'pokedex_id')
   final int pokedexId;
+
+  @JsonKey(readValue: _readName)
   final String name;
+
+  @JsonKey(readValue: _readImage)
   final String image;
 
   final PokemonStats stats;
 
-  @JsonKey(name: 'apiTypes')
   final List<PokemonType> types;
 
-  @JsonKey(name: 'apiGeneration')
   final int generation;
 
-  @JsonKey(name: 'apiEvolutions')
+  @JsonKey(readValue: _readEvolutions)
   final List<PokemonRef> evolutions;
+
+  // Certaines valeurs sont imbriquées dans la réponse de l'API,
+  // [JsonKey.readValue] permet d'aller les chercher.
+  // Exemple : { "name": { "fr": "Bulbizarre", "en": "Bulbasaur" } }
+  static Object? _readName(Map<dynamic, dynamic> json, String key) =>
+      json['name']['fr'];
+
+  static Object? _readImage(Map<dynamic, dynamic> json, String key) =>
+      json['sprites']['regular'];
+
+  // Un Pokémon peut ne pas avoir d'évolution : "evolution" ou "next" est null
+  static Object? _readEvolutions(Map<dynamic, dynamic> json, String key) =>
+      json['evolution']?['next'] ?? <dynamic>[];
 
   static List<Pokemon> mocks() => List<Pokemon>.generate(
         300,
-        (int index) => mock(id: index + 1),
+        (int index) => mock(pokedexId: index + 1),
       );
 
   static Pokemon mock({
-    int id = 1,
+    int pokedexId = 1,
   }) =>
       Pokemon(
-        id: id,
-        pokedexId: id,
-        name: 'Pokémon $id',
+        pokedexId: pokedexId,
+        name: 'Pokémon $pokedexId',
         image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites'
             '/pokemon/other/official-artwork/1.png',
         stats: PokemonStats.mock(),
@@ -59,7 +72,7 @@ class Pokemon {
         ),
         generation: Random().nextInt(8) + 1,
         evolutions: <PokemonRef>[
-          PokemonRef.mock(id + 1),
+          PokemonRef.mock(pokedexId + 1),
         ],
       );
 }
