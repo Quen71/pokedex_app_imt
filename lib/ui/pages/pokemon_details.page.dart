@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/data/models/pokemon.model.dart';
 import 'package:pokedex_app/data/models/pokemon_type.model.dart';
 import 'package:pokedex_app/ui/widgets/pokemon_details_app_bar.widget.dart';
@@ -93,7 +93,7 @@ class PokemonDetailsPage extends StatelessWidget {
                 itemBuilder: (_, int index) => PokemonEvolutionWidget(
                   evolution: pokemon.evolutions.elementAt(index),
                 ),
-                separatorBuilder: (_, __) => const SizedBox(height: 10),
+                separatorBuilder: (_, _) => const SizedBox(height: 10),
                 itemCount: pokemon.evolutions.length,
               ),
             ],
