@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/data/models/pokemon.model.dart';
 
 class PokemonDetailsAppBarWidget extends StatelessWidget implements PreferredSizeWidget {

@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/ui/utils/color.extension.dart';
 
 class PokemonType {
@@ -26,48 +26,27 @@ class PokemonType {
     );
   }
 
-  Color get color {
-    switch (name) {
-      case 'Normal':
-        return const Color(0xFFA7A877);
-      case 'Feu':
-        return const Color(0xFFFB6C6C);
-      case 'Eau':
-        return const Color(0xFF77BDFE);
-      case 'Plante':
-        return const Color(0xFF48D0B0);
-      case 'Électrik':
-        return const Color(0xFFFFCE4B);
-      case 'Glace':
-        return const Color(0xFF99D7D8);
-      case 'Combat':
-        return const Color(0xFFC03128);
-      case 'Poison':
-        return const Color(0xFF9F419F);
-      case 'Sol':
-        return const Color(0xFFE1C068);
-      case 'Vol':
-        return const Color(0xFFA890F0);
-      case 'Psy':
-        return const Color(0xFFF95887);
-      case 'Insecte':
-        return const Color(0xFFA8B91F);
-      case 'Roche':
-        return const Color(0xFFB8A038);
-      case 'Spectre':
-        return const Color(0xFF705998);
-      case 'Ténèbres':
-        return const Color(0xFF6F5848);
-      case 'Dragon':
-        return const Color(0xFF7138F8);
-      case 'Acier':
-        return const Color(0xFFB8B8D0);
-      case 'Fée':
-        return const Color(0xFFA890F0);
-      default:
-        return Colors.grey;
-    }
-  }
+  Color get color => switch (name) {
+    'Normal' => const Color(0xFFA7A877),
+    'Feu' => const Color(0xFFFB6C6C),
+    'Eau' => const Color(0xFF77BDFE),
+    'Plante' => const Color(0xFF48D0B0),
+    'Électrik' => const Color(0xFFFFCE4B),
+    'Glace' => const Color(0xFF99D7D8),
+    'Combat' => const Color(0xFFC03128),
+    'Poison' => const Color(0xFF9F419F),
+    'Sol' => const Color(0xFFE1C068),
+    'Vol' => const Color(0xFFA890F0),
+    'Psy' => const Color(0xFFF95887),
+    'Insecte' => const Color(0xFFA8B91F),
+    'Roche' => const Color(0xFFB8A038),
+    'Spectre' => const Color(0xFF705998),
+    'Ténèbres' => const Color(0xFF6F5848),
+    'Dragon' => const Color(0xFF7138F8),
+    'Acier' => const Color(0xFFB8B8D0),
+    'Fée' => const Color(0xFFA890F0),
+    _ => Colors.grey,
+  };
 
   Color get lightenColor => color.lighten();
 }
