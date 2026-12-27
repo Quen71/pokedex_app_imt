@@ -9,4 +9,5 @@ part of 'pokemon_ref.model.dart';
 PokemonRef _$PokemonRefFromJson(Map<String, dynamic> json) => PokemonRef(
       name: json['name'] as String,
       pokedexId: (json['pokedex_id'] as num).toInt(),
+      condition: json['condition'] as String?,
     );
