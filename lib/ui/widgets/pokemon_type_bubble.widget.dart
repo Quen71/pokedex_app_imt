@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/data/models/pokemon_type.model.dart';
 
 class PokemonTypeBubbleWidget extends StatelessWidget {
