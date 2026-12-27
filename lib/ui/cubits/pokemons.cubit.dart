@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pokedex_app/data/api/pokemon.service.dart';
 import 'package:pokedex_app/data/models/pokemon.model.dart';
@@ -21,6 +22,15 @@ class PokemonsCubit extends Cubit<PokemonsState> {
     } on Exception catch (exception) {
       emit(FailureState<PokemonsStateData>(message: exception.toString()));
     }
+  }
+
+  Pokemon? findByPokedexId(int pokedexId) {
+    final PokemonsState currentState = state;
+    if (currentState is! SuccessState<PokemonsStateData>) return null;
+
+    return currentState.data.pokemons.firstWhereOrNull(
+      (Pokemon pokemon) => pokemon.pokedexId == pokedexId,
+    );
   }
 
   void like(Pokemon pokemon) {

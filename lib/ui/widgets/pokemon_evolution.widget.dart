@@ -6,23 +6,51 @@ class PokemonEvolutionWidget extends StatelessWidget {
   const PokemonEvolutionWidget({
     super.key,
     required this.evolution,
+    this.image,
+    this.onTap,
   });
 
   final PokemonRef evolution;
+  final String? image;
+  final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => Row(
+  Widget build(BuildContext context) {
+    final String? image = this.image;
+    final String? condition = evolution.condition;
+
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(10),
+      child: Row(
+        spacing: 15,
         children: <Widget>[
-          Text(
-            evolution.name,
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
+          SizedBox.square(
+            dimension: 60,
+            child: image == null ? null : Image.network(image),
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  evolution.name,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+                if (condition != null)
+                  Text(
+                    condition,
+                    style: const TextStyle(color: Colors.grey),
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 2,
+                  ),
+              ],
             ),
           ),
-          const SizedBox(width: 20),
-          PokemonIdWidget(
-            id: evolution.pokedexId,
-          ),
+          PokemonIdWidget(id: evolution.pokedexId),
+          if (onTap != null) const Icon(Icons.chevron_right),
         ],
-      );
+      ),
+    );
+  }
 }
