@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/data/models/pokemon.model.dart';
 import 'package:pokedex_app/data/models/pokemon_type.model.dart';
 import 'package:pokedex_app/ui/modals/pokemon_generations.drawer.dart';
@@ -92,7 +92,7 @@ class HomePage extends StatelessWidget {
     final PokemonType? type = await showModalBottomSheet<PokemonType>(
       isScrollControlled: true,
       constraints: BoxConstraints(
-        maxHeight: MediaQuery.of(context).size.height * 0.65,
+        maxHeight: MediaQuery.sizeOf(context).height * 0.65,
       ),
       context: context,
       builder: (_) => DraggableScrollableSheet(
@@ -130,7 +130,7 @@ class HomePage extends StatelessWidget {
     final int? generation = await showModalBottomSheet<int>(
       isScrollControlled: true,
       constraints: BoxConstraints(
-        maxHeight: MediaQuery.of(context).size.height * 0.65,
+        maxHeight: MediaQuery.sizeOf(context).height * 0.65,
       ),
       context: context,
       builder: (_) => DraggableScrollableSheet(
