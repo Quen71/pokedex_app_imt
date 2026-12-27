@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PokemonIdWidget extends StatelessWidget {
   const PokemonIdWidget({super.key, required this.id, this.style});

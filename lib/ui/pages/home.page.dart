@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pokedex_app/data/api/pokemon.service.dart';
 import 'package:pokedex_app/data/models/pokemon.model.dart';
 import 'package:pokedex_app/data/models/pokemon_type.model.dart';
@@ -19,7 +19,10 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  // Le Future est créé une seule fois, et non à chaque appel de build
+  final Future<List<Pokemon>> _pokemonsFuture = PokemonService.getAll();
   List<Pokemon> _pokemons = <Pokemon>[];
+
   @override
   Widget build(BuildContext context) => Scaffold(
     floatingActionButton: HomeFabWidget(
@@ -37,7 +40,7 @@ class _HomePageState extends State<HomePage> {
           ),
           Expanded(
             child: FutureBuilder<List<Pokemon>>(
-              future: PokemonService.getAll(),
+              future: _pokemonsFuture,
               builder: (_, AsyncSnapshot<List<Pokemon>> asyncSnapshot) {
                 if (asyncSnapshot.hasError) {
                   return const Center(child: Text('Une erreur est survenue !'));
@@ -95,7 +98,7 @@ class _HomePageState extends State<HomePage> {
 
     final PokemonType? type = await showModalBottomSheet<PokemonType>(
       isScrollControlled: true,
-      constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.65),
+      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.65),
       context: context,
       builder: (_) => DraggableScrollableSheet(
         initialChildSize: 1,
@@ -124,7 +127,7 @@ class _HomePageState extends State<HomePage> {
   void _allGenerationsDialog(BuildContext context, {required List<Pokemon> pokemons}) async {
     final int? generation = await showModalBottomSheet<int>(
       isScrollControlled: true,
-      constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.65),
+      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.65),
       context: context,
       builder: (_) => DraggableScrollableSheet(
         initialChildSize: 1,
